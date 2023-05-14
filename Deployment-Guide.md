@@ -19,14 +19,14 @@ _Uploading the image to ecr:_
 * Within the terraform folder on RBH-25-terraform-and-cd-setup navigate to the task-definition folder
 * Copy paste the service template
 * Replace the following fields
-> Network mode = awsvpc
-> Port = 3000
-> Container_name = name of your image in ECR
-> Memory = 512mb or the size of your target EC2 instance
-> Launch type = EC2
-> Log_group = roommate-budget-helper-prod
-> Env = prod
-> Region = us-east-1
+> * Network mode = awsvpc
+> * Port = 3000
+> * Container_name = name of your image in ECR
+> * Memory = 512mb or the size of your target EC2 instance
+> * Launch type = EC2
+> * Log_group = roommate-budget-helper-prod
+> * Env = prod
+> * Region = us-east-1
 
 ### RDS (Relational Database Service)
 1. Navigate to AWS console and search for RDS
@@ -45,12 +45,12 @@ _Uploading the image to ecr:_
 1. Navigate to AWS console and search for Cognito
 2. Click create user pool
 3. Select the following sign up options
-> User name
-> Email
+> * User name
+> * Email
 4. Click next
 5. Use Cognito defaults for password policy
 6. Select Optional MFA for multi-factor authentication
-> Allow for authenticator apps
+> * Allow for authenticator apps
 7. Use default user account recover settings and click next
 8. Scroll to bottom and click next again
 9. Select Send email with Cognito and press next
@@ -72,22 +72,12 @@ _Uploading the image to ecr:_
 10. Click on permissions
 11. Under Cross-origin resource sharing (CORS) select edit
 12. Paste the following json:
-> [
->     {
->         "AllowedHeaders": [
->             "*"
->         ],
->         "AllowedMethods": [
->             "PUT",
->             "POST",
->             "DELETE"
->         ],
->         "AllowedOrigins": [
->             "*"
->         ],
->         "ExposeHeaders": []
->     }
-> ]
+> * [{
+> * "AllowedHeaders": ["*"],
+> * "AllowedMethods": ["PUT","POST","DELETE"],
+> * "AllowedOrigins": ["*"],
+> * "ExposeHeaders": []
+> * }]
 13.  Replace allowed origins with the intended domain of the production application
 14. Click save changes
 
@@ -155,8 +145,8 @@ _Before continuing with Terraform, you must create google oauth credentials_
 17. Select “Web Application”
 18. Name it “RBH Web”
 19. Add the following javascript origins
-> “https://<your-domain-here>/api/auth/callback/google”
-> “http://localhost:3000/api/auth/callback/google” for local development
+> * “https://<your-domain-here>/api/auth/callback/google”
+> * “http://localhost:3000/api/auth/callback/google” for local development
 20. Press create, it will provide you the client id and client secret, store them somewhere safe and feel free to download the JSON file.
 
 ### Terraform Continued
@@ -188,22 +178,22 @@ _Before continuing with Terraform, you must create google oauth credentials_
 ### Integrate with Github Actions
 
 1. Set the following Secrets in Github Actions on the repository
-> AWS_ACCESS_KEY_ID = <access key of terraform user>
-> AWS_SECRET_ACCESS_KEY = <secret key of terraform user>
-> COGNITO_CLIENT_ID = <from terraform output>
-> COGNITO_USER_POOL = <from terraform output>
-> CYPRESS_API_KEY = <from mailslurp - Read Dev Guide 'Setting up testing'>
-> DATABASE_URL = <from terraform output>
-> GOOGLE_CLIENT_ID = <from google setup>
-> GOOGLE_CLIENT_SECRET = <from google setup>yum install certbot python3-certbot-nginx
-> NEXTAUTH_SECRET = <from terraform output>
-> NEXTAUTH_URL = <base url of domain e.x https://roommatebudgethelper.tk>
-> S3_BUCKET_NAME = <from terraform output>
-> SLACK_TOKEN = <see make slack token>
-> URL = <base url of domain e.x https://roommatebudgethelper.tk>
+> * AWS_ACCESS_KEY_ID = <access key of terraform user>
+> * AWS_SECRET_ACCESS_KEY = <secret key of terraform user>
+> * COGNITO_CLIENT_ID = <from terraform output>
+> * COGNITO_USER_POOL = <from terraform output>
+> * CYPRESS_API_KEY = <from mailslurp - Read Dev Guide 'Setting up testing'>
+> * DATABASE_URL = <from terraform output>
+> * GOOGLE_CLIENT_ID = <from google setup>
+> * GOOGLE_CLIENT_SECRET = <from google setup>yum install certbot python3-certbot-nginx
+> * NEXTAUTH_SECRET = <from terraform output>
+> * NEXTAUTH_URL = <base url of domain e.x https://roommatebudgethelper.tk>
+> * S3_BUCKET_NAME = <from terraform output>
+> * SLACK_TOKEN = <see make slack token>
+> * URL = <base url of domain e.x https://roommatebudgethelper.tk>
 
 ### Useful Commands
 
 1. “terraform output <name of output>”
-> Provides the value of terraform output field, will show sensitive information
+> * Provides the value of terraform output field, will show sensitive information
 
